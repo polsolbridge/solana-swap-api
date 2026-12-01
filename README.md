@@ -15,7 +15,7 @@ A self-contained MCP server — no dependencies, Node >= 18:
 node mcp-server.js
 ```
 
-18 tools (prices, quotes, Solana + EVM swaps, routing, priority fees, Hyperliquid, rug checks). The protocol layer runs locally; tool calls hit the free public API. Hosted alternative: `https://swaptitan.net/mcp` (streamable HTTP, no auth).
+18 tools (prices, quotes, Solana + EVM swaps, routing, priority fees, Hyperliquid, rug checks). The protocol layer runs locally; tool calls hit the free public API. Hosted alternative with all features: `https://swaptitan.net/mcp` (streamable HTTP, no auth, 28 tools).
 
 ## Solana swap (Jupiter aggregator)
 
@@ -80,15 +80,20 @@ curl "https://swaptitan.net/v1/sol/priority-fee"
 
 ## Connect
 
-Remote endpoint (no auth, free tier): `https://swaptitan.net/mcp` — JSON-RPC 2.0, streamable HTTP, 18 tools.
+Remote endpoint (no auth, free tier): `https://swaptitan.net/mcp` — JSON-RPC 2.0, streamable HTTP, 28 tools. Step-by-step guide with copy-paste configs: **[swaptitan.net/mcp-server](https://swaptitan.net/mcp-server)**.
+
+- **ChatGPT (web & app):** open [chatgpt.com/plugins](https://chatgpt.com/plugins) → **+** → *Add custom MCP server* → URL `https://swaptitan.net/mcp`, authentication *none* → *Create as a plugin* → *Install plugin*, then mention `@SwapTitan` in a new chat. After updates: plugin settings → *Refresh tools*.
 
 - **Claude (web & desktop):** Settings → Connectors → *Add custom connector* → paste `https://swaptitan.net/mcp` → Connect.
+- **Claude Code:** `claude mcp add --transport http swaptitan https://swaptitan.net/mcp`
 - **Claude Desktop / Cursor / VS Code / Cline:** add to your MCP config:
   ```json
   { "mcpServers": { "swaptitan": { "url": "https://swaptitan.net/mcp" } } }
   ```
 - **Local stdio** (no hosted dependency): `node mcp-server.js` (see above).
-- **Any SDK / agent:** call `tools/list` then `tools/call`. Tools: `sol_swap`, `evm_swap`, `smart_route`, `sol_priority_fee`, `swap_create`, `swap_status`, `get_prices`, `rug_check` and more.
+- **Read-only market data** (no swaps, for directories and cautious agents): `https://swaptitan.net/v1/mcp/data`
+- **Test without a chat:** `npx @modelcontextprotocol/inspector@latest` → Streamable HTTP → `https://swaptitan.net/mcp`
+- **Any SDK / agent:** call `tools/list` then `tools/call`. Tools: `smart_route`, `swap_create`, `swap_status`, `private_quote`, `sol_swap`, `evm_swap`, `build_send`, `submit_signed`, `wallet_balance`, `wallet_activity`, `get_prices`, `rug_check` and more. Swaps and transfers only run after the user confirms; private keys never leave the user's wallet.
 
 Discovery: [`/llms.txt`](https://swaptitan.net/llms.txt) · [`/.well-known/agent-skills/index.json`](https://swaptitan.net/.well-known/agent-skills/index.json) · [`/.well-known/mcp/server-card.json`](https://swaptitan.net/.well-known/mcp/server-card.json)
 
